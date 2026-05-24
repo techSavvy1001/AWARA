@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07090f;
+  --foreground: #f7f4ec;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: #07090f;
+  --color-night: #0e1524;
+  --color-mist: #f7f4ec;
+  --color-cloud: #d9dfeb;
+  --color-gold: #eecf8b;
+  --color-coral: #ff7a63;
+  --color-teal: #54d6c2;
+  --color-violet: #9b8cff;
+  --font-sans: var(--font-inter), "SF Pro Display", "Satoshi", "General Sans",
+    system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), "SF Pro Display", "Satoshi", "General Sans",
+    system-ui, sans-serif;
+}
+
+::selection {
+  background: #eecf8b;
+  color: #07090f;
+}
+
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.06)
+  );
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(22px);
+}
+
+.soft-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.06);
+  }
+}
+
+.aurora {
+  animation: aurora 16s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
